@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>TikTok Auth Callback - Achou Levou</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:600px;margin:40px auto;padding:20px">
+  <h2>Autorização TikTok recebida</h2>
+  <p id="status">Redirecionando para o servidor local...</p>
+  <pre id="code-box" style="background:#f1f5f9;padding:12px;border-radius:8px;overflow:auto"></pre>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    document.getElementById('code-box').textContent = window.location.search || 'Sem parâmetros';
+    if (code) {
+      window.location.href = 'http://localhost:8000/v1/social/tiktok/callback' + window.location.search;
+    } else {
+      document.getElementById('status').textContent = 'Copie os parâmetros abaixo se necessário:';
+    }
+  </script>
+</body>
+</html>
